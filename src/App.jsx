@@ -53,8 +53,8 @@ const App = () => {
                   </span>
                   <span className="contact-item">
                      <IoMdCall className="contact-icon" />
-                     <a className="plain-link" href="tel:+919321704313">
-                        +91 9321704313
+                     <a className="plain-link" href="tel:+918004336463">
+                        +91 8004336463
                      </a>
                   </span>
                   <span className="contact-item">
