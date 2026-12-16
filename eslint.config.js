@@ -35,4 +35,8 @@ export default [
       ],
     },
   },
+  {
+    files: ['scripts/**/*.{js,mjs}'],
+    languageOptions: { globals: globals.node, sourceType: 'module', ecmaVersion: 'latest' },
+  },
 ]

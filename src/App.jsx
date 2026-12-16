@@ -1,8 +1,13 @@
-/* eslint-disable react/no-unescaped-entities */
+/* eslint-disable react/no-unescaped-entities, react/prop-types */
 import './App.css';
+import { useEffect } from 'react';
 import { FaGithub, FaGlobe, FaLinkedin } from 'react-icons/fa';
 import { FaLocationDot } from 'react-icons/fa6';
 import { IoMdCall, IoMdMail } from 'react-icons/io';
+import { MdFileDownload } from 'react-icons/md';
+
+// Keep in sync with PDF_NAME in scripts/generate-pdf.mjs
+const RESUME_FILE_NAME = 'Sachin-Yadav-Full-Stack-Engineer-Resume';
 
 const ExternalLink = ({ href, className = 'plain-link', children }) => (
    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
@@ -10,7 +15,29 @@ const ExternalLink = ({ href, className = 'plain-link', children }) => (
    </a>
 );
 
+// Browsers use the page title as the default file name in "Save as PDF".
+const usePrintFileName = (fileName) => {
+   useEffect(() => {
+      let originalTitle = document.title;
+      const before = () => {
+         originalTitle = document.title;
+         document.title = fileName;
+      };
+      const after = () => {
+         document.title = originalTitle;
+      };
+      window.addEventListener('beforeprint', before);
+      window.addEventListener('afterprint', after);
+      return () => {
+         window.removeEventListener('beforeprint', before);
+         window.removeEventListener('afterprint', after);
+      };
+   }, [fileName]);
+};
+
 const App = () => {
+   usePrintFileName(RESUME_FILE_NAME);
+
    return (
       <div className="resume-container">
          {/* Header */}
@@ -210,6 +237,11 @@ const App = () => {
                </div>
             </div>
          </section>
+
+         <a className="download-btn no-print" href={`/${RESUME_FILE_NAME}.pdf`} download={`${RESUME_FILE_NAME}.pdf`}>
+            <MdFileDownload className="download-icon" aria-hidden="true" />
+            Download Resume
+         </a>
       </div>
    );
 };

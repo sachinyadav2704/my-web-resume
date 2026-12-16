@@ -1,5 +1,13 @@
 # React + Vite
 
+## Updating the downloadable resume PDF
+
+The "Download Resume" button serves `public/Sachin-Yadav-Full-Stack-Engineer-Resume.pdf`. After changing the resume content, regenerate it (needs Chrome or Edge installed) and commit the new PDF:
+
+```
+npm run pdf
+```
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

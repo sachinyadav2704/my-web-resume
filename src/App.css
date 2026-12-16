@@ -144,6 +144,36 @@ strong {
   font-size: 0.95em;
 }
 
+/* Floating download button (hidden when printing) */
+.download-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background-color: #1a56db;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.download-btn:hover,
+.download-btn:focus-visible {
+  background-color: #1442a8;
+  transform: translateY(-1px);
+}
+
+.download-icon {
+  font-size: 1.2rem;
+}
+
 /* Large screens: show the resume as a centered page */
 @media screen and (min-width: 1200px) {
   body {
@@ -165,7 +195,7 @@ strong {
   }
 
   .resume-container {
-    padding: 18px 16px;
+    padding: 18px 16px 72px;
   }
 
   .section-title {
@@ -222,17 +252,28 @@ strong {
   .bullet-list {
     padding-left: 18px;
   }
+
+  /* Leave room so the floating button doesn't cover the last lines */
+  .resume-container {
+    padding-bottom: 72px;
+  }
+
+  .download-btn {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+  }
 }
 
 @media print {
   @page {
     size: A4;
-    margin: 10mm 12mm;
+    margin: 8mm 12mm;
   }
 
   body {
     background-color: #fff;
-    line-height: normal;
+    line-height: 1.25;
   }
 
   .resume-container {
@@ -242,6 +283,40 @@ strong {
     zoom: 0.85;
   }
 
+  .resume-header {
+    margin-bottom: 12px;
+  }
+
+  .resume-header .headline {
+    margin-top: 6px;
+  }
+
+  .section {
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+  }
+
+  .institution {
+    margin-top: 8px;
+  }
+
+  /* italic glyphs overhang their box in PDF output; keep the last letter visible */
+  .location {
+    padding-right: 3px;
+  }
+
+  .role {
+    margin-top: 6px;
+  }
+
+  .bullet-list li {
+    margin-bottom: 3px;
+  }
+
   a {
     color: inherit;
     text-decoration: none;
@@ -249,5 +324,25 @@ strong {
 
   .bullet-list li {
     break-inside: avoid;
+  }
+
+  /* Keep contact info on two clean lines */
+  .contact-row {
+    flex-wrap: nowrap;
+    margin-top: 6px;
+  }
+
+  .contact-item {
+    margin: 0 0.75rem;
+    font-size: 13px;
+  }
+
+  .contact-icon {
+    font-size: 1.05rem;
+    margin-right: 0.3rem;
+  }
+
+  .no-print {
+    display: none !important;
   }
 }
