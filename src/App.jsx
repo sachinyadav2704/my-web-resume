@@ -1,107 +1,50 @@
 /* eslint-disable react/no-unescaped-entities */
 import './App.css';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaGlobe, FaLinkedin } from 'react-icons/fa';
 import { FaLocationDot } from 'react-icons/fa6';
 import { IoMdCall, IoMdMail } from 'react-icons/io';
+
+const ExternalLink = ({ href, className = 'plain-link', children }) => (
+   <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+      {children}
+   </a>
+);
 
 const App = () => {
    return (
       <div className="resume-container">
          {/* Header */}
          <header className="resume-header">
-            <h1
-               className="name"
-               onClick={() => window.open('https://sachin-yadav-portfolio-mern.netlify.app/', '_blank')}
-               style={{
-                  cursor: 'pointer',
-               }}
-            >
-               SACHIN YADAV
+            <h1 className="name">
+               <ExternalLink href="https://sachin-yadav-portfolio-mern.netlify.app/">SACHIN YADAV</ExternalLink>
             </h1>
-            {/* <h4 className="name">MERN Developer</h4> */}
+            <p className="headline">Senior Full-Stack Engineer | React.js, Node.js, JavaScript, MongoDB, SQL</p>
             <p>
-               <span
-                  style={{
-                     display: 'flex',
-                     alignItems: 'center',
-                     justifyContent: 'center',
-                     marginTop: '6px',
-                  }}
-               >
-                  <FaLocationDot
-                     style={{
-                        cursor: 'pointer',
-                        marginTop: '2px',
-                        marginRight: '0.4rem',
-                        fontSize: '1.2rem',
-                     }}
-                  />{' '}
-                  Bengaluru, KA(IN)
-                  <IoMdCall
-                     style={{
-                        cursor: 'pointer',
-                        marginTop: '2px',
-                        marginRight: '0.4rem',
-                        fontSize: '1.2rem',
-                        marginLeft: '1.5rem',
-                     }}
-                  />{' '}
-                  +91 9321704313
-                  <IoMdMail
-                     style={{
-                        cursor: 'pointer',
-                        marginTop: '2px',
-                        marginRight: '0.4rem',
-                        marginLeft: '1.5rem',
-                        fontSize: '1.2rem',
-                     }}
-                  />{' '}
-                  <a href="mailto:sachin2704.yadav@gmail.com">sachin2704.yadav@gmail.com</a>
-               </span>
-               {/* <br /> */}
-               <span
-                  style={{
-                     display: 'flex',
-                     alignItems: 'center',
-                     justifyContent: 'center',
-                     marginTop: '6px',
-                  }}
-               >
-                  <FaGithub
-                     style={{
-                        cursor: 'pointer',
-                        marginTop: '2px',
-                        marginRight: '0.4rem',
-                        fontSize: '1.2rem',
-                     }}
-                     onClick={() => window.open('https://github.com/sachinyadav2704', '_blank')}
-                  />{' '}
-                  <span
-                     onClick={() => window.open('https://github.com/sachinyadav2704', '_blank')}
-                     style={{
-                        cursor: 'pointer',
-                     }}
-                  >
-                     https://github.com/sachinyadav2704
-                  </span>{' '}
-                  <FaLinkedin
-                     style={{
-                        cursor: 'pointer',
-                        marginTop: '2px',
-                        marginRight: '0.4rem',
-                        marginLeft: '1rem',
-                        fontSize: '1.2rem',
-                     }}
-                     onClick={() => window.open('https://www.linkedin.com/in/sachin-yadav-b57426141/', '_blank')}
-                  />
-                  <span
-                     onClick={() => window.open('https://www.linkedin.com/in/sachin-yadav-b57426141/', '_blank')}
-                     style={{
-                        cursor: 'pointer',
-                     }}
-                  >
-                     https://www.linkedin.com/in/sachin-yadav-b57426141/
+               <span className="contact-row">
+                  <span className="contact-item">
+                     <FaLocationDot className="contact-icon" /> Bengaluru, India
                   </span>
+                  <span className="contact-item">
+                     <IoMdCall className="contact-icon" />
+                     <a className="plain-link" href="tel:+919321704313">
+                        +91 9321704313
+                     </a>
+                  </span>
+                  <span className="contact-item">
+                     <IoMdMail className="contact-icon" />
+                     <a href="mailto:sachin2704.yadav@gmail.com">sachin2704.yadav@gmail.com</a>
+                  </span>
+               </span>
+               <span className="contact-row">
+                  <ExternalLink className="contact-item plain-link" href="https://www.linkedin.com/in/sachin-yadav-b57426141/">
+                     <FaLinkedin className="contact-icon" /> linkedin.com/in/sachin-yadav-b57426141
+                  </ExternalLink>
+                  <ExternalLink className="contact-item plain-link" href="https://github.com/sachinyadav2704">
+                     <FaGithub className="contact-icon" /> github.com/sachinyadav2704
+                  </ExternalLink>
+                  <ExternalLink className="contact-item plain-link" href="https://sachin-yadav-portfolio-mern.netlify.app/">
+                     <FaGlobe className="contact-icon" /> sachin-yadav-portfolio-mern.netlify.app
+                  </ExternalLink>
                </span>
             </p>
          </header>
@@ -110,192 +53,140 @@ const App = () => {
          <section className="section">
             <h2 className="section-title">Summary</h2>
             <div className="section-content">
-               <p style={{ margin: '6px 0' }}>
-                  Results-driven <strong>MERN Developer</strong> with 4+ years of experience in building scalable web applications, optimizing performance by
-                  40% and enhancing user engagement by 20%. Proficient in <strong>JavaScript, React.js, Redux, Node.js</strong> and <strong>MongoDB</strong>{' '}
-                  with expertise in API integrations and reusable components, reducing development time by 30%. Skilled in mentoring teams and driving
-                  efficient, high-impact solutions in fast-paced agile environments.
+               <p className="summary">
+                  <strong>Senior Software Engineer</strong> with 6+ years building production web applications in{' '}
+                  <strong>React.js, JavaScript, Node.js, Express</strong> and <strong>MongoDB</strong> at Jio Platforms, and internal business apps for HP
+                  at Mphasis in <strong>Retool</strong>, using <strong>JavaScript</strong>, <strong>SQL/PostgreSQL</strong> and external REST APIs. Owned
+                  pages from data queries and APIs through to the UI, including OAuth2.0 authentication, role-based access control, data exports and
+                  analytics dashboards. Mentored 3+ junior developers in an Agile/Scrum setup.
                </p>
             </div>
          </section>
 
-         {/* Work Experience Section */}
+         {/* Technical Skills Section */}
          <section className="section">
-            <h2 className="section-title">Work Experience</h2>
+            <h2 className="section-title">Technical Skills</h2>
+            <ul className="bullet-list">
+               <li>
+                  <b>Languages and Frameworks - </b>JavaScript (ES6+), TypeScript, React.js, Redux, Node.js, Express.js
+               </li>
+               <li>
+                  <b>Frontend - </b>HTML5, CSS3, Ant Design, Material UI, Tailwind CSS
+               </li>
+               <li>
+                  <b>Databases - </b>MongoDB, PostgreSQL, SQL
+               </li>
+               <li>
+                  <b>APIs and Security - </b>REST API design and integration, OAuth2.0, JWT, role-based access control (RBAC)
+               </li>
+               <li>
+                  <b>Tools and Platforms - </b>Retool (apps and workflows), Git, Postman, Jira, VS Code
+               </li>
+               <li>
+                  <b>Methodologies - </b>Agile/Scrum
+               </li>
+            </ul>
+         </section>
+
+         {/* Professional Experience Section */}
+         <section className="section">
+            <h2 className="section-title">Professional Experience</h2>
             <div className="section-content">
                <div className="subsection">
                   <p className="institution">
-                     FullStack Developer - Jio Platforms Limited
-                     <span className="location" style={{ float: 'inline-end' }}>
-                        Sep 2023 – Present
+                     Senior Software Engineer - Mphasis (client: HP)
+                     <span className="location">
+                        Jul 2025 – Present
                      </span>
                   </p>
-                  {/* <p className="details">
-                     <strong>MERN Developer</strong>
-                  </p> */}
+                  <p className="details">
+                     Build HP's internal business portals in Retool: UI pages with JavaScript for page logic, SQL/PostgreSQL queries and external REST APIs
+                     as data sources, plus Retool Workflows for backend jobs.
+                  </p>
                   <ul className="bullet-list">
                      <li>
-                        Designed and developed <strong>CRUD APIs</strong> for JioFit’s Admin panel, streamlining data management and enhancing system
-                        efficiency, leading to a 30% reduction in response time for database operations.
+                        Built five UI pages in <strong>CXE 360</strong>, HP's one-stop portal for account, onboarding, contract, order-acceptance and invoice
+                        management used by specialists, managers and leadership: Master Agreements, Provider Contracts, Asset Deployment, Order Acceptance
+                        Checklist (assigned and unassigned task tracking) and Release Notes.
                      </li>
                      <li>
-                        Implemented <strong>OAuth2.0 authentication</strong>, enabling secure user login and token-based access control, ensuring compliance
-                        with industry security standards.
+                        Owned each page end to end, from <strong>SQL/PostgreSQL queries</strong> and API calls to <strong>JavaScript</strong> page logic
+                        and UI.
                      </li>
                      <li>
-                        Developed and enforced <strong>Role-Based Access Control (RBAC)</strong>, restricting access to specific features based on user roles,
-                        enhancing data protection and preventing unauthorized actions.
+                        Built the <strong>CBA Leasing</strong> and Release Notes pages in <strong>Lease 360</strong>, HP's single hub for leasing tools and
+                        lease-deal lifecycle data, and reworked the legacy leasing pages.
                      </li>
                      <li>
-                        Optimized backend workflows and database queries, enhancing API performance by 30%, reducing server load, and improving the overall
-                        scalability of the system using Node.js, Express.js, and MongoDB.
+                        Built <strong>Retool Workflows</strong> that generate <strong>CSV/Excel</strong> exports based on the filters users select in the UI.
                      </li>
                      <li>
-                        Implemented a <strong>Custom Error Code system</strong>, reducing debugging time by 40% and improving error tracking efficiency across
-                        all JioFit APIs, leading to enhanced system reliability.
+                        Integrated <strong>external REST APIs</strong> as data sources and used JavaScript to process their responses for display in the UI.
                      </li>
-                     {/* <li>Implemented Role-Based Access Control (RBAC) to ensure only authorized users could access specific application features.</li> */}
                   </ul>
                </div>
             </div>
             <div className="section-content">
                <div className="subsection">
                   <p className="institution">
-                     React Developer - Jio Platforms Limited
-                     <span className="location" style={{ float: 'inline-end' }}>
+                     Jio Platforms Limited (Assistant Manager, later Deputy Manager)
+                     <span className="location">
+                        Aug 2020 – Jun 2025
+                     </span>
+                  </p>
+                  <p className="role">
+                     Full-Stack Developer
+                     <span className="location">
+                        Sep 2023 – Jun 2025
+                     </span>
+                  </p>
+                  <ul className="bullet-list">
+                     <li>
+                        Built the{' '}
+                        <ExternalLink href="https://play.google.com/store/apps/details?id=com.jio.jiofit&pcampaignid=web_share">
+                           <strong>JioFit</strong>
+                        </ExternalLink>{' '}
+                        admin platform full-stack: a <strong>React and TypeScript</strong> admin frontend, plus the{' '}
+                        <strong>Node.js, Express and MongoDB</strong> backend for the App and Admin, including CRUD APIs and database query optimization.
+                     </li>
+                     <li>
+                        Secured and standardized JioFit APIs with <strong>OAuth2.0</strong> token-based access, <strong>role-based access control (RBAC)</strong>{' '}
+                        and a <strong>custom error-code system</strong>.
+                     </li>
+                  </ul>
+                  <p className="role">
+                     React Developer
+                     <span className="location">
                         Aug 2020 – Aug 2023
                      </span>
                   </p>
-                  {/* <p className="details">
-                     <strong>MERN Developer</strong>
-                  </p> */}
                   <ul className="bullet-list">
                      <li>
-                        Orchestrated the design and development of scalable web applications like Jio Unified Ads, Jio Reels, and JAMP, delivering projects on
-                        time and exceeding performance benchmarks.
+                        Independently built the{' '}
+                        <ExternalLink href="https://portal-g.instreamo.jio.com/">
+                           <strong>Jio Reels (Instreamo)</strong>
+                        </ExternalLink>{' '}
+                        frontend pages (Channel, Job, Analytics, Dashboard) in <strong>React.js and Redux</strong>, with API integration for ad publishers,
+                        including filter-driven tables with dynamic columns and interactive dashboards.
                      </li>
                      <li>
-                        <strong>Developed the Dashboard module</strong> for <strong>JAMP and Jio Reels</strong>, enabling users to visualize analytics data
-                        through <strong>interactive charts and graphs</strong>, with advanced filtering options, improving data accessibility by 40%.
+                        Developed the Dashboard, Audience Query, Users, Audience Overview and Audience Taxonomy pages of an internal{' '}
+                        <strong>audience-management portal</strong> (React.js, Node.js, MongoDB).
                      </li>
                      <li>
-                        <strong>Developed the Analytics module</strong> for <strong>Jio Reels</strong>, allowing users to analyze data in a{' '}
-                        <strong>dynamic tabular format</strong>, where table columns adjusted <strong>dynamically based on applied filters</strong>, enhancing
-                        data representation and usability by 35%.
+                        Delivered core features of the{' '}
+                        <ExternalLink href="https://jioads.jio.com/">
+                           <strong>Jio Unified Ads</strong>
+                        </ExternalLink>{' '}
+                        campaign platform for MyJio and Jio Pages in React.js.
                      </li>
                      <li>
-                        <strong>Migrated the UI library</strong> from <strong>Material UI to Ant Design</strong>, boosting UI responsiveness by 30% and
-                        improving overall performance.
+                        Modernized the UI codebase across Jio web platforms: migrated <strong>Material UI to Ant Design</strong>, refactored legacy code into
+                        modular components and built <strong>reusable React components</strong>.
                      </li>
                      <li>
-                        <strong>Refactored and modernized legacy codebases</strong>, modularizing components and reducing overall code complexity by 40%.
-                     </li>
-                     <li>
-                        <strong>Implemented reusable React.js components</strong>, cutting down redundant code by 25% and improving UI consistency across all
-                        Jio web platforms.
-                     </li>
-                     <li>
-                        <strong>Led the development of Jio Reels (Instreamo)</strong>, including core modules like landing pages and channel management,
-                        focusing on seamless API integration and scalability.
-                     </li>
-                     <li>
-                        <strong>Collaborated with cross-functional teams</strong>, ensuring agile delivery of high-performing applications, increasing
-                        development efficiency by 35%.
-                     </li>
-                     <li>
-                        <strong>Mentored 3+ junior developers</strong>, ensuring adherence to best coding practices and modern JavaScript (ES6+) standards.
-                     </li>
-                  </ul>
-               </div>
-            </div>
-         </section>
-
-         {/* Projects Section */}
-         <section className="section">
-            <h2 className="section-title">Projects</h2>
-            <div className="section-content">
-               <div className="subsection">
-                  <p className="institution">
-                     <span
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => window.open('https://play.google.com/store/apps/details?id=com.jio.jiofit&pcampaignid=web_share', '_blank')}
-                     >
-                        JioFit - Fitness App
-                     </span>
-                     {/* <span className="location" style={{ float: 'inline-end' }}>
-                        Aug 2024 – Present
-                     </span> */}
-                  </p>
-                  <ul className="bullet-list">
-                     <li>
-                        A comprehensive fitness management platform for Jio users, integrating advanced features for tracking fitness programs, real-time
-                        analytics, and user engagement.
-                     </li>
-                     <li>
-                        <b>Role - </b>Developed frontend (Admin) and backend (App, Admin) development using React, TypeScript, Node.js, Express, and MongoDB to
-                        deliver a highly scalable solution.
-                     </li>
-                     <li>
-                        <b>Key Features -</b>
-                        Integrated OAuth2.0 authentication, real-time data synchronization, and custom error code scenarios to enhance debugging and user
-                        experience.
-                     </li>
-                  </ul>
-               </div>
-
-               <div className="subsection">
-                  <p className="institution">
-                     <span style={{ cursor: 'pointer' }} onClick={() => window.open('https://portal-g.instreamo.jio.com/', '_blank')}>
-                        Jio Reels (Instreamo)
-                     </span>
-                     {/* <span className="location" style={{ float: 'inline-end' }}>
-                        Jun 2023 – Aug 2024
-                     </span> */}
-                  </p>
-                  <ul className="bullet-list">
-                     <li>A server-side ad insertion (SSAI) platform enabling seamless API integrations with ad publishers.</li>
-                     <li>
-                        <b>Role - </b>Independently designed and developed the frontend critical modules like Channel, Job, Analytics, and Dashboard using
-                        React.js and Redux.
-                     </li>
-                     <li>
-                        <b>Impact - </b>Improved ad publisher integration efficiency by 30%, resulting in enhanced user engagement.
-                     </li>
-                  </ul>
-               </div>
-
-               <div className="subsection">
-                  <p className="institution">
-                     <span style={{ cursor: 'pointer' }} onClick={() => window.open('https://jioads.jio.com/', '_blank')}>
-                        Jio Unified Ads
-                     </span>
-                     {/* <span className="location" style={{ float: 'inline-end' }}>
-                        Feb 2021 – May 2023
-                     </span> */}
-                  </p>
-                  <ul className="bullet-list">
-                     <li>A centralized platform enabling Jio users to create and manage ad campaigns across platforms like MyJio and Jio Pages.</li>
-                     <li>
-                        <b>Role - </b>Developed and optimized core features using React.js, focusing on performance, flexibility, and user-centric design.
-                     </li>
-                     <li>
-                        <b>Outcome - </b>Streamlined the campaign creation process, reducing the time to launch ads by 20%.
-                     </li>
-                  </ul>
-               </div>
-               <div className="subsection">
-                  <p className="institution">
-                     JAMP
-                     {/* <span className="location" style={{ float: 'inline-end' }}>
-                        Nov 2020 – Dec 2022
-                     </span> */}
-                  </p>
-                  <ul className="bullet-list">
-                     <li>An internal portal for managing audiences across various Jio applications, streamlining workflows and enhancing data management.</li>
-                     <li>
-                        <b>Role - </b>
-                        Designed and implemented critical modules (Dashboard, Audience Query, Users, Audience Overview, Audience Taxonomy), ensuring seamless
-                        backend workflows with Node.js and MongoDB.
+                        <strong>Mentored 3+ junior developers</strong> on coding practices and ES6+ standards, and worked with cross-functional teams on
+                        delivery.
                      </li>
                   </ul>
                </div>
@@ -309,40 +200,15 @@ const App = () => {
                <div className="subsection">
                   <p className="institution">
                      SRM Institute of Science and Technology, Delhi NCR
-                     <span className="location" style={{ float: 'inline-end' }}>
+                     <span className="location">
                         (Jul 2016 – Jun 2020)
                      </span>
                   </p>
                   <p className="details">
-                     BACHELOR OF TECHNOLOGY - <b>78%</b>
+                     B.Tech, Computer Science and Engineering - <b>78%</b>
                   </p>
                </div>
             </div>
-         </section>
-         {/* Technical Skills Section */}
-         <section className="section">
-            <h2 className="section-title">Technical Skills</h2>
-            <ul className="bullet-list">
-               {/* <b>Frontend - </b>React.js, Redux, TypeScript, JavaScript (ES6+), React Native (Expo), HTML, CSS, REST API Integration */}
-               <li>
-                  <b>Frontend - </b>React.js, Redux, JavaScript (ES6+), TypeScript, HTML, CSS, REST API Integration
-               </li>
-               <li>
-                  <b>Backend - </b>Node.js, Express.js, REST API Development
-               </li>
-               <li>
-                  <b>Database - </b>MongoDB (NoSQL), MySQL
-               </li>
-               <li>
-                  <b>Frameworks - </b>Ant Design, Material UI, Tailwind CSS
-               </li>
-               <li>
-                  <b>Tools - </b>Git, Postman, DevOps, VS Code
-               </li>
-               <li>
-                  <b>Others - </b>JWT, OAuth2.0, API Design
-               </li>
-            </ul>
          </section>
       </div>
    );
